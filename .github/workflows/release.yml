@@ -132,7 +132,8 @@ jobs:
           - os: ubuntu-24.04
             platform: linux
             arch: amd64
-          - os: macos-14
+          # macos-14 runners have been retired.
+          - os: macos-15
             platform: macos
             arch: arm64
     steps:
@@ -309,8 +310,10 @@ jobs:
           # /mingw64/bin still wins for gcc/cmake/ninja.
           path-type: inherit
           install: make git zip
+          # libgomp: the helper links OpenMP statically, and since GCC 16
+          # MSYS2 ships libgomp.a in its own package rather than with gcc.
           pacboy: >-
-            gcc:p cmake:p ninja:p pkgconf:p
+            gcc:p libgomp:p cmake:p ninja:p pkgconf:p
             vulkan-headers:p vulkan-loader:p shaderc:p
 
       - name: Build and package

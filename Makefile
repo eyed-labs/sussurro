@@ -65,7 +65,7 @@ LLAMA_STAMP   = $(LLAMA_DIR)/.stamp-$(GO_LLAMA_COMMIT)-$(LLAMA_BACKEND)-$(GGML_T
 # machine usable — these builds are long, and saturating every core makes the
 # desktop unresponsive for their duration. This is a default, not a cap:
 # override with e.g. BUILD_JOBS=24 to use everything. CI runners have no
-# desktop to keep responsive, and halving their few cores (macos-14 has 3)
+# desktop to keep responsive, and halving their few cores (macOS runners have 3)
 # doubled the release build time, so CI=<anything> uses every core.
 NCORES    := $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 1)
 # The ternary is parenthesised because BSD awk (macOS) parses `print a ? b : c`
