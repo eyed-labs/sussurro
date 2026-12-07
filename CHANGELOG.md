@@ -4,6 +4,8 @@ All notable changes to Sussurro will be documented in this file.
 
 ## [Unreleased]
 
+## [2.7] - 2026-12-07
+
 ### Added
 - **Home-relative model paths.** `models.asr.path`, `models.asr.vad_path` and
   `models.llm.path` (and their `SUSSURRO_MODELS_*` environment overrides) may
