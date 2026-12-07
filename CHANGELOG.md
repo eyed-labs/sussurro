@@ -12,6 +12,16 @@ All notable changes to Sussurro will be documented in this file.
   the expanded location, and choosing a model in Settings or with
   `--whisper` keeps the `~/` form.
 
+### Fixed
+- **Linux: Settings dropdowns empty and changes not saved** on systems without
+  the WebKitGTK `-dev` package (stock Ubuntu, Linux Mint, Debian, Fedora).
+  The webview library located WebKitGTK through the unversioned
+  `libwebkit2gtk-4.1.so` symlink, which only the `-dev` package installs, so
+  no reply from the app ever reached the Settings page: dropdowns stayed
+  empty, and toggles and the theme changed on screen without being saved.
+  Sussurro now builds against a patched copy of `webview_go` that also tries
+  the versioned library names (#25).
+
 ## [2.6] - 2026-09-12
 
 Covers everything since 2.3, including the changes that shipped as 2.4 and 2.5,
