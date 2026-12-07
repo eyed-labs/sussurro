@@ -276,7 +276,7 @@ export LIBRARY_PATH
 
 # The stamp targets are deliberately absent: they are real files, and marking
 # them phony would defeat the guard entirely.
-.PHONY: all build build-helper build-transcribe compat-pc run clean clean-deps deps whisper-deps llama-deps test test-settings-geometry
+.PHONY: all build build-helper build-transcribe compat-pc run clean clean-deps deps whisper-deps llama-deps test test-settings-geometry settings-geometry-test-bin
 
 # Packages that link whisper need the same CGO_LDFLAGS as the binary: with
 # Vulkan enabled, a plain "go test ./..." cannot resolve the backend symbols.
@@ -312,6 +312,20 @@ ifeq ($(UNAME_S),Linux)
 	$(NICE) go test -tags settings_geometry -count=1 -timeout 25s -run '^TestRenderedModelSelectionFlow$$' ./internal/ui
 else
 	@echo "test-settings-geometry is currently supported only on Linux/WebKit"; exit 1
+endif
+
+# The rendered Settings tests as a standalone binary. Linking needs the
+# WebKitGTK -dev package, but the binary does not, so the release workflow can
+# run it again with the -dev package's symlink hidden, the way most users'
+# systems look (issue #25). Run each test in its own process, as above.
+settings-geometry-test-bin: deps compat-pc
+ifeq ($(UNAME_S),Linux)
+	PKG_CONFIG_PATH="$(PKG_CONFIG_PATH_UI)" \
+	CGO_CFLAGS="$(LAYER_CFLAGS) $(WV_CFLAGS)" \
+	CGO_LDFLAGS="$(WHISPER_LDFLAGS) $(LAYER_LDFLAGS) $(WV_LDFLAGS)" \
+	$(NICE) go test -tags settings_geometry -c -o $(BUILD_DIR)/settings-geometry.test ./internal/ui
+else
+	@echo "settings-geometry-test-bin is currently supported only on Linux/WebKit"; exit 1
 endif
 
 all: build build-transcribe
