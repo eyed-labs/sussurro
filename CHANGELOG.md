@@ -4,6 +4,8 @@ All notable changes to Sussurro will be documented in this file.
 
 ## [Unreleased]
 
+## [2.7] - 2026-12-07
+
 ### Added
 - **Home-relative model paths.** `models.asr.path`, `models.asr.vad_path` and
   `models.llm.path` (and their `SUSSURRO_MODELS_*` environment overrides) may
@@ -11,6 +13,16 @@ All notable changes to Sussurro will be documented in this file.
   shared between Linux and macOS. First-run setup downloads missing models to
   the expanded location, and choosing a model in Settings or with
   `--whisper` keeps the `~/` form.
+
+### Fixed
+- **Linux: Settings dropdowns empty and changes not saved** on systems without
+  the WebKitGTK `-dev` package (stock Ubuntu, Linux Mint, Debian, Fedora).
+  The webview library located WebKitGTK through the unversioned
+  `libwebkit2gtk-4.1.so` symlink, which only the `-dev` package installs, so
+  no reply from the app ever reached the Settings page: dropdowns stayed
+  empty, and toggles and the theme changed on screen without being saved.
+  Sussurro now builds against a patched copy of `webview_go` that also tries
+  the versioned library names (#25).
 
 ## [2.6] - 2026-09-12
 

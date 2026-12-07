@@ -36,3 +36,7 @@ require (
 replace github.com/ggerganov/whisper.cpp/bindings/go => ./third_party/whisper.cpp/bindings/go
 
 replace github.com/AshkanYarmoradi/go-llama.cpp => ./third_party/go-llama.cpp
+
+// Patched copy: see deps/webview_go/SUSSURRO.md. Drop once upstream fixes
+// webview/webview_go#53.
+replace github.com/webview/webview_go => ./deps/webview_go
